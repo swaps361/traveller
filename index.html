@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Travel Diaries | Explore My Journeys</title>
+
+    <meta
+        name="description"
+        content="A professional travel diary showcasing cities, memories, photographs and unforgettable journeys."
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        crossorigin=""
+    >
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header class="header" id="header">
+
+        <a href="#home" class="logo">
+            Travel<span>Diaries</span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="navbar" id="navbar">
+
+            <a href="#home">Home</a>
+
+            <a href="#cities">Cities</a>
+
+            <a href="#map-section">Map</a>
+
+            <a href="#gallery-section">Gallery</a>
+
+            <a href="#about">About</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="tagline">
+                Explore Memories
+                <span>•</span>
+                Capture Stories
+                <span>•</span>
+                Relive Journeys
+            </p>
+
+            <h1>
+                My Professional<br>
+                <em>Travel Diaries</em>
+            </h1>
+
+            <p class="hero-text">
+                A curated travel journal showcasing beautiful memories,
+                iconic destinations, city experiences and unforgettable
+                moments from different places across India.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a
+                    href="#cities"
+                    class="primary-btn"
+                >
+                    Explore Cities
+                    <span>→</span>
+                </a>
+
+                <a
+                    href="#gallery-section"
+                    class="secondary-btn"
+                >
+                    View Gallery
+                </a>
+
+            </div>
+
+            <div class="hero-scroll">
+                <span></span>
+                Scroll to explore
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SEARCH
+    ========================== -->
+
+    <section class="search-section">
+
+        <div class="search-container">
+
+            <div class="search-heading">
+
+                <span>FIND YOUR JOURNEY</span>
+
+                <h2>
+                    Where would you like to go?
+                </h2>
+
+            </div>
+
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="citySearch"
+                    placeholder="Search a city..."
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    class="clear-search"
+                    id="clearSearch"
+                    aria-label="Clear search"
+                >
+                    ×
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CITIES
+    ========================== -->
+
+    <section
+        class="cities"
+        id="cities"
+    >
+
+        <div class="section-heading">
+
+            <div>
+
+                <p>Travel Destinations</p>
+
+                <h2>
+                    Explore My
+                    <em>City Diaries</em>
+                </h2>
+
+            </div>
+
+            <span
+                class="city-count"
+                id="cityCount"
+            >
+                0 destinations
+            </span>
+
+        </div>
+
+        <div
+            class="city-grid"
+            id="cityContainer"
+        ></div>
+
+    </section>
+
+
+    <!-- =========================
+         MAP
+    ========================== -->
+
+    <section
+        class="map-section"
+        id="map-section"
+    >
+
+        <div class="section-heading">
+
+            <div>
+
+                <p>My Journey Across India</p>
+
+                <h2>
+                    Explore My
+                    <em>Travel Map</em>
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="map-wrapper">
+
+            <div id="travelMap"></div>
+
+            <div
+                class="map-loading"
+                id="mapLoading"
+            >
+                Loading travel map...
+            </div>
+
+            <div class="map-info">
+
+                <span class="map-pin">✦</span>
+
+                <div>
+
+                    <strong>
+                        Travel Destinations
+                    </strong>
+
+                    <p>
+                        Click a location to explore its diary.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GALLERY
+    ========================== -->
+
+    <section
+        class="gallery-section"
+        id="gallery-section"
+    >
+
+        <div class="section-heading gallery-heading">
+
+            <div>
+
+                <p id="selectedCitySubTitle">
+                    City Gallery
+                </p>
+
+                <h2 id="selectedCityTitle">
+                    Select a City to View Memories
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <!-- CITY DETAILS -->
+
+        <div
+            class="city-details"
+            id="cityDetails"
+            style="display: none;"
+        >
+
+            <div class="detail-item">
+
+                <span>LOCATION</span>
+
+                <strong id="detailLocation">
+                    India
+                </strong>
+
+            </div>
+
+            <div class="detail-item">
+
+                <span>MEMORIES</span>
+
+                <strong id="detailMemories">
+                    00
+                </strong>
+
+            </div>
+
+            <div class="detail-item">
+
+                <span>PLACES</span>
+
+                <strong id="detailPlaces">
+                    00
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- GALLERY -->
+
+        <div
+            class="gallery-grid"
+            id="galleryContainer"
+        >
+
+            <div class="empty-gallery">
+
+                <div class="empty-icon">
+                    ✦
+                </div>
+
+                <h3>
+                    No city selected yet
+                </h3>
+
+                <p>
+                    Select any city above to explore
+                    its travel photographs and memories.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section
+        class="about"
+        id="about"
+    >
+
+        <div class="about-container">
+
+            <div class="about-content">
+
+                <p class="about-tag">
+                    About This Diary
+                </p>
+
+                <h2>
+                    A Digital Space
+                    <em>For Travel Memories</em>
+                </h2>
+
+                <p>
+                    Travel Diaries is a personal digital journal created
+                    to preserve meaningful journeys, beautiful places and
+                    unforgettable experiences.
+                </p>
+
+                <p>
+                    Every destination has its own story. From historic
+                    architecture and peaceful beaches to spontaneous
+                    moments with friends, this space brings those memories
+                    together in one elegant collection.
+                </p>
+
+                <div class="about-stats">
+
+                    <div>
+
+                        <strong id="aboutCityCount">
+                            00
+                        </strong>
+
+                        <span>
+                            Cities
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <strong id="aboutMemoryCount">
+                            00
+                        </strong>
+
+                        <span>
+                            Memories
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            2026
+                        </strong>
+
+                        <span>
+                            Diary
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="about-card">
+
+                <div class="card-number">
+                    01
+                </div>
+
+                <h3>
+                    Diary Highlights
+                </h3>
+
+                <ul>
+
+                    <li>
+                        <span>✦</span>
+                        City-wise photo collections
+                    </li>
+
+                    <li>
+                        <span>✦</span>
+                        Interactive travel map
+                    </li>
+
+                    <li>
+                        <span>✦</span>
+                        Searchable destinations
+                    </li>
+
+                    <li>
+                        <span>✦</span>
+                        Previous / next lightbox
+                    </li>
+
+                    <li>
+                        <span>✦</span>
+                        Fully responsive design
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         IMAGE MODAL
+    ========================== -->
+
+    <div
+        class="image-modal"
+        id="imageModal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Travel image preview"
+    >
+
+        <button
+            class="close-modal"
+            id="closeModal"
+            type="button"
+            aria-label="Close image"
+        >
+            ×
+        </button>
+
+        <button
+            class="modal-nav modal-prev"
+            id="modalPrev"
+            type="button"
+            aria-label="Previous image"
+        >
+            ←
+        </button>
+
+        <div class="modal-content">
+
+            <img
+                id="modalImage"
+                src=""
+                alt=""
+            >
+
+            <div
+                class="modal-counter"
+                id="modalCounter"
+            >
+                1 / 1
+            </div>
+
+            <h3 id="modalTitle"></h3>
+
+            <p
+                class="modal-description"
+                id="modalDescription"
+            ></p>
+
+        </div>
+
+        <button
+            class="modal-nav modal-next"
+            id="modalNext"
+            type="button"
+            aria-label="Next image"
+        >
+            →
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="footer-logo">
+            Travel<span>Diaries</span>
+        </div>
+
+        <p>
+            Designed to preserve memories beautifully.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <small>
+            © 2026 Travel Diaries. All Rights Reserved.
+        </small>
+
+    </footer>
+
+
+    <!-- =========================
+         LEAFLET JS
+    ========================== -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        crossorigin=""
+    ></script>
+
+
+    <!-- =========================
+         MAIN JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
+
