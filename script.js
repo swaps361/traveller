@@ -224,7 +224,7 @@ const cities = [
         name: "Mumbai",
 
         coverImage:
-            "images/mumbai/taj.jpg",
+            "images/Mumbai/taj.jpg",
 
         shortDescription:
             "The City of Dreams, known for heritage architecture, iconic landmarks and vibrant city life.",
@@ -236,7 +236,7 @@ const cities = [
                     "Chhatrapati Shivaji Maharaj Terminus",
 
                 image:
-                    "images/mumbai/csmt.jpg",
+                    "images/Mumbai/csmt.jpg",
 
                 description:
                     "A UNESCO World Heritage Site renowned for its stunning Victorian Gothic architecture and historical significance."
@@ -246,7 +246,7 @@ const cities = [
                 title: "Friends",
 
                 image:
-                    "images/mumbai/friends.jpg",
+                    "images/Mumbai/friends.jpg",
 
                 description:
                     "Exploring the city together and creating unforgettable memories."
@@ -256,7 +256,7 @@ const cities = [
                 title: "Monsoon Cycling",
 
                 image:
-                    "images/mumbai/cycling.png",
+                    "images/Mumbai/cycling.png",
 
                 description:
                     "A refreshing late-evening cycling ride through Mumbai's rain-soaked streets, capturing the city's vibrant monsoon atmosphere."
@@ -266,7 +266,7 @@ const cities = [
                 title: "Sir Cowasji Jehangir Hall",
 
                 image:
-                    "images/mumbai/colaba.jpg",
+                    "images/Mumbai/colaba.jpg",
 
                 description:
                     "A magnificent example of colonial-era architecture reflecting Mumbai's rich educational heritage."
@@ -276,7 +276,7 @@ const cities = [
                 title: "Historic Heritage Landmark",
 
                 image:
-                    "images/mumbai/csmt1.jpg",
+                    "images/Mumbai/csmt1.jpg",
 
                 description:
                     "Intricate architectural details that showcase Mumbai's timeless Victorian-era craftsmanship."
@@ -286,7 +286,7 @@ const cities = [
                 title: "Byculla Zoo",
 
                 image:
-                    "images/mumbai/zoo2.jpg",
+                    "images/Mumbai/zoo2.jpg",
 
                 description:
                     "An impressive crocodile display highlighting one of nature's oldest and most powerful reptiles."
